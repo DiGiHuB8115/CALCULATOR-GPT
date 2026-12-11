@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#111"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="manifest" href="./manifest.webmanifest"><title>Digi Calculator Premium</title>
+<style>
+:root{--gold:#d6b56e;--gold2:#8e6c2d;--lcd:#a4ad9b;--ink:#111813;--blue:#24527f;--green:#23704b;--red:#a82c27;--amber:#c58b24}*{box-sizing:border-box}body{margin:0;background:#080808;color:#f7f4ec;font-family:Inter,system-ui,Arial,sans-serif;min-height:100vh}.app{max-width:1180px;margin:auto;padding:18px;display:grid;grid-template-columns:360px minmax(320px,1fr);gap:20px;align-items:start}.calc{background:linear-gradient(145deg,#242424,#101010 70%);border:3px solid #b9944c;border-radius:28px;padding:14px;box-shadow:inset 0 0 0 2px #574624,0 18px 50px #000;position:sticky;top:12px;width:360px;max-width:100%;min-width:0}.top{display:flex;gap:12px;align-items:center;margin-bottom:14px}.badge{display:none}.badge small{display:none}.solar{width:34%;height:52px;border-radius:9px;background:repeating-linear-gradient(90deg,#211712 0 28px,#3a2920 29px 31px);border:5px solid #090909;box-shadow:inset 0 0 8px #000}.lcdframe{padding:8px;background:#111;border:2px solid #444;border-radius:18px;box-shadow:inset 0 0 12px #000;margin-bottom:12px}.lcd{background:linear-gradient(#aab3a4,#879382);color:#111b18;border:3px solid #42483e;border-radius:10px;min-height:108px;padding:8px 10px;box-shadow:inset 0 3px 12px #0007;text-align:right;display:flex;flex-direction:column;justify-content:space-between;font-family:ui-monospace,Consolas,monospace;overflow:hidden}.expr{font-size:clamp(16px,3vw,24px);min-height:32px;white-space:nowrap;overflow:auto}.display{font-size:clamp(20px,7vw,48px);font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:clip;line-height:1.1;max-width:100%;letter-spacing:-1px}.words{background:#090909;border:1px solid #444;border-radius:8px;padding:9px;text-align:center;color:#e7d5a5;font-size:12px;font-weight:800;letter-spacing:.4px;margin-bottom:14px;min-height:38px}.keys{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.key{min-height:58px;border-radius:12px;border:1px solid #444;color:#f7f7f7;background:linear-gradient(#353535,#171717);font-size:27px;font-weight:800;box-shadow:0 4px 0 #050505, inset 0 1px #ffffff20;cursor:pointer}.key:active{transform:translateY(3px);box-shadow:0 1px 0 #050505}.key.red{background:linear-gradient(#d34b42,#8c211c)}.key.amber{background:linear-gradient(#e5aa3b,#98600e);color:#17110a}.key.blue{background:linear-gradient(#3673ad,#173958)}.key.gold{background:linear-gradient(#d2b16b,#85632c);color:#161108}.key.green{background:linear-gradient(#39976b,#145335)}.key.wide{grid-column:span 3;font-size:20px}.footer{display:flex;justify-content:space-between;align-items:center;margin-top:13px;color:#d8bd7e;font-size:11px;font-weight:800}.footer button{background:#242424;border:1px solid #8e6c2d;color:#f0d18a;border-radius:7px;padding:7px 10px;font-weight:800;cursor:pointer}.side{display:grid;gap:14px}.panel{background:#141b25;border:1px solid #354151;border-radius:14px;overflow:hidden;box-shadow:0 10px 24px #0007}.panelhead{padding:12px 14px;background:#202c3b;border-bottom:1px solid #3b4a5d;display:flex;align-items:center;justify-content:space-between;gap:10px}.panelhead h2{font-size:14px;margin:0;letter-spacing:.7px;color:#8bd4f4}.panelbody{padding:14px}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.field{display:grid;gap:5px}.field.full{grid-column:1/-1}label{font-size:11px;color:#b8c4d1;font-weight:800;text-transform:uppercase;letter-spacing:.5px}input,textarea,select{width:100%;padding:10px;border-radius:8px;border:1px solid #536174;background:#0d131c;color:#fff;font:inherit;min-width:0}input:focus,textarea:focus{outline:2px solid #2686b9}.tablewrap{overflow:auto;border:1px solid #394658;border-radius:9px;margin-top:12px}table{border-collapse:collapse;width:100%;min-width:420px;background:#fff;color:#152033}th,td{padding:8px;border-bottom:1px solid #e2e8f0;text-align:left;font-size:13px}th{background:#edf2f7;font-size:11px;text-transform:uppercase}td input{background:#fff;color:#142033;border:1px solid #cbd5e1;padding:7px}.amount{text-align:right;font-weight:800;white-space:nowrap}.total{margin-top:12px;padding:13px;background:#e9f8ef;color:#102b1c;border:1px solid #86c99d;border-radius:10px}.total strong{font-size:24px;float:right}.total .inwords{font-size:12px;margin-top:6px;color:#155b38}.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.btn{border:0;border-radius:8px;padding:10px 12px;background:#25618d;color:white;font-weight:800;cursor:pointer}.btn.green{background:#167047}.btn.gray{background:#465365}.btn.red{background:#a82c27}.btn.gold{background:#9b742e}.history{display:grid;gap:8px}.record{padding:10px;background:#202a38;border:1px solid #39495c;border-radius:9px;display:flex;justify-content:space-between;align-items:center;gap:10px}.record small{display:block;color:#aab8c8;margin-top:3px}.record strong{color:#f3d38b}.empty{color:#9aa9ba;text-align:center;padding:15px;font-size:13px}.hint{font-size:11px;color:#9eacbc;line-height:1.5;margin-top:10px}.hide{display:none!important}.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#171717;border:1px solid var(--gold);color:#f3d38b;padding:10px 16px;border-radius:30px;opacity:0;pointer-events:none;transition:.2s;z-index:20}.toast.show{opacity:1}.muted{color:#9eacbc;font-size:12px}.logoPreview{max-width:100px;max-height:48px;object-fit:contain;display:block;margin:0 auto 6px}.small{font-size:11px}
+.logo-frame-wrap{display:flex;flex-direction:column;align-items:center;gap:6px;margin:0 auto 8px}.logo-frame{width:104px;height:104px;border:5px double #d9b45f;border-radius:50%;background:radial-gradient(circle at 30% 20%,#fff0bd,#c99c4b 40%,#4b3518 100%);box-shadow:inset 0 2px 8px #fff9,inset 0 -5px 10px #321d0a99,0 4px 12px #0009;display:grid;place-items:center;overflow:hidden;cursor:pointer;color:#fff0bd;font-size:42px;font-weight:300;text-shadow:0 2px 5px #000}.logo-frame img{width:100%;height:100%;max-width:none;max-height:none;object-fit:contain;margin:0;padding:8px;background:#fff}.logo-frame.rounded{border-radius:22px}.logo-frame.square{border-radius:5px}.logo-frame.diamond{border-radius:12px;transform:rotate(45deg) scale(.78)}.logo-frame.diamond img{transform:rotate(-45deg) scale(1.25)}.logo-caption{font-size:9px;font-weight:800;letter-spacing:.7px;color:#80632f}.logo-shape{width:auto;max-width:170px;padding:5px 8px;font-size:11px;background:#17130d;color:#e8ca86;border-color:#a98749}
+@media(max-width:800px){
+ html,body{width:100%;height:100%;min-height:100%;overflow-x:hidden}
+ .app{display:block;padding:0;margin:0;width:100%;max-width:none}
+ .calc{position:relative;top:auto;width:100%;max-width:none;height:100dvh;min-height:0;margin:0;border-radius:0;border-left:2px solid #c59b45;border-right:2px solid #c59b45;border-top:0;border-bottom:0;padding:max(8px,env(safe-area-inset-top)) 12px max(8px,env(safe-area-inset-bottom));display:flex;flex-direction:column;justify-content:space-between;gap:6px;overflow:hidden}
+ .top{margin-bottom:4px;gap:8px}.badge{display:none}.solar{height:38px}
+ .lcdframe{margin-bottom:5px;padding:5px}.lcd{min-height:88px;padding:6px 8px}.expr{font-size:clamp(13px,4vw,20px);min-height:22px}.display{font-size:clamp(18px,8vw,42px);line-height:1.05}
+ .words{margin-bottom:4px;padding:7px 5px;min-height:30px;font-size:10px;line-height:1.2}
+ .keys{flex:1;min-height:0;grid-template-rows:repeat(6,minmax(0,1fr));gap:7px}.key{min-height:0;height:100%;font-size:clamp(19px,6vw,27px);border-radius:9px}.key.wide{font-size:clamp(14px,4vw,19px)}
+ .footer{margin-top:4px;font-size:9px;flex-shrink:0}.footer button{padding:6px 8px}
+ .side{display:block;width:100%;max-width:none;margin:0;padding:10px;background:#080808}.side>.panel{margin-bottom:12px}
+ .panel{border-radius:12px}.panelbody{padding:10px}
+}
+@media(min-width:801px){.app{grid-template-columns:360px minmax(320px,1fr);padding:18px}.calc{width:360px}.side{min-width:0}.side>.panel{width:100%}}
+.note-card{position:relative;padding:14px 12px 12px 16px;border-radius:4px 4px 12px 4px;color:#202020;box-shadow:0 5px 12px #0005;border-left:6px solid #d5a900;background-color:#fff09a;background-image:repeating-linear-gradient(transparent,transparent 23px,#00000010 24px);display:flex;align-items:center;justify-content:space-between;gap:10px}
+.note-card:nth-child(5n+2){background-color:#fbcfe8;border-left-color:#db2777}.note-card:nth-child(5n+3){background-color:#bae6fd;border-left-color:#0284c7}.note-card:nth-child(5n+4){background-color:#bbf7d0;border-left-color:#16a34a}.note-card:nth-child(5n+5){background-color:#fed7aa;border-left-color:#ea580c}
+.note-card .note-info{min-width:0}.note-card b{display:block;font-size:14px;color:#111827}.note-card small{display:block;color:#475569;margin-top:4px}.note-card strong{white-space:nowrap;color:#111827;font-family:ui-monospace,monospace;font-size:16px}
+
+@media print{body{background:#fff;color:#111}.app{display:block;padding:0}.calc,.side>.panel:not(#billPanel),.panelhead,.actions,.no-print{display:none!important}#billPanel{display:block!important;border:0;box-shadow:none;background:#fff;color:#111}#billPanel .panelbody{padding:0}#receipt{color:#111!important;border:1px solid #aaa;padding:18px}#receipt *{color:#111!important}#receipt table{min-width:0}#receipt input{border:0;background:transparent;color:#111;padding:0}#receipt .total{background:#f2f2f2}}
+
+/* PREMIUM FINISH – champagne gold, obsidian black and refined metal details */
+:root{--gold:#e4c47d;--gold2:#98743a;--lcd:#aab3a4;--ink:#111813;--blue:#285783;--green:#28734e;--red:#a92e2a;--amber:#c99332}
+body{background:radial-gradient(ellipse at 18% 0%,#25221b 0,#101010 42%,#050505 100%);color:#f8f2e5}
+.calc{background:linear-gradient(145deg,#292722 0%,#171715 42%,#0d0d0d 100%);border:3px solid #c5a15c;box-shadow:inset 0 0 0 2px #5e4926,inset 0 0 24px #000b,0 22px 60px #000d;}
+.badge.brand-badge{display:grid;grid-template-columns:48px 1fr;grid-template-rows:auto auto;align-items:center;column-gap:8px;padding:8px 12px;background:linear-gradient(145deg,#f4e1b0 0%,#d2ad63 48%,#9a7335 100%);border:1px solid #fff0c2;box-shadow:inset 0 2px 4px #fff9,inset 0 -3px 7px #72501d66,0 5px 12px #000b;color:#211707}
+.brand-monogram{grid-row:1/3;display:grid;place-items:center;width:48px;height:48px;border-radius:50%;border:3px double #fff0bf;background:radial-gradient(circle at 32% 25%,#fff0b5 0%,#d9b45f 28%,#986b25 58%,#4d3514 100%);font-family:Georgia,serif;font-size:36px;font-weight:900;font-style:italic;line-height:1;color:#fff0bd;-webkit-text-stroke:.5px #8b5e19;text-shadow:0 1px 0 #fff,0 2px 0 #b88937,0 4px 0 #694719,0 7px 9px #000d;box-shadow:inset 0 2px 4px #fff9,inset 0 -5px 8px #4b2c0c99,0 3px 0 #5b401b,0 6px 10px #000b}
+.brand-name{font-family:Georgia,'Times New Roman',serif;font-size:21px;line-height:1;font-weight:900;letter-spacing:2px;color:#3a2810;text-shadow:0 1px #fff6}
+.brand-badge small{font-size:8px;letter-spacing:1.7px;color:#4c3617;margin-top:4px}
+.solar{background:repeating-linear-gradient(90deg,#211711 0 27px,#493326 28px 30px);border-color:#080706;box-shadow:inset 0 0 9px #000,0 1px 0 #ffffff1c}
+.lcdframe{background:linear-gradient(145deg,#393832,#101010);border-color:#555047;box-shadow:inset 0 0 14px #000,0 2px 0 #ffffff12}
+.lcd{background:linear-gradient(180deg,#b7c0ae,#899583);border-color:#42483d;box-shadow:inset 0 4px 13px #0008,0 0 0 1px #d6dfc433}
+.words{background:linear-gradient(180deg,#171613,#080808);border:1px solid #80683b;color:#f1d99e;box-shadow:inset 0 1px #ffffff12,0 3px 8px #0008;letter-spacing:.8px;cursor:pointer;user-select:none;-webkit-user-select:none;transition:border-color .15s,filter .15s}.words:active{filter:brightness(1.25);border-color:#f0d18d}.words::after{content:"  · TAP TO COPY";font-size:9px;opacity:.7;letter-spacing:.7px}
+.key{background:linear-gradient(180deg,#45433e 0%,#282724 48%,#171615 100%);border:1px solid #5b574e;box-shadow:0 4px 0 #050505,0 7px 12px #0009,inset 0 1px 0 #ffffff25,inset 0 -2px 5px #0008;text-shadow:0 1px 2px #0008}
+.key.red{background:linear-gradient(180deg,#d44c43,#a42c26 65%,#741c18);border-color:#e17b6f}
+.key.amber{background:linear-gradient(180deg,#f0bd58,#c68b2c 65%,#88591c);border-color:#f6d38a;color:#211506}
+.key.blue{background:linear-gradient(180deg,#477eaf,#285783 62%,#173754);border-color:#78a4cf}
+.key.gold{background:linear-gradient(180deg,#f0d69a,#bd9853 62%,#81602d);border-color:#f7e4b5;color:#211707}
+.key.green{background:linear-gradient(180deg,#48a879,#28734e 62%,#17452f);border-color:#82d2a6}
+.footer{color:#e7ca88}.footer button{background:linear-gradient(180deg,#302b20,#15130f);border-color:#b18b48;color:#f4d99d;box-shadow:inset 0 1px #ffffff1a,0 2px 5px #0008}
+.footer-brand{font-family:Georgia,serif;letter-spacing:1px;color:#e7ca88}.footer-brand b{display:inline-grid;place-items:center;width:17px;height:17px;border:1px solid #c5a15c;border-radius:4px;color:#f4d78f;font-size:14px;font-style:italic}.footer-brand i{font:700 8px Inter,Arial,sans-serif;letter-spacing:.8px;color:#a99a7a}
+.panel{background:linear-gradient(145deg,#191a1c,#101113);border-color:#6f5b36;box-shadow:0 12px 28px #0009,inset 0 1px #ffffff0c}
+.panelhead{background:linear-gradient(100deg,#30291d,#1b1a17);border-bottom-color:#6b542f}
+.panelhead h2{color:#e5c57f;letter-spacing:1px}
+input,textarea,select{border-color:#75613e;background:#11110f}
+input:focus,textarea:focus{outline:2px solid #c6a15b}
+.btn{background:linear-gradient(180deg,#477da8,#24527f);border:1px solid #7da8ce;box-shadow:0 2px 5px #0006}
+.btn.green{background:linear-gradient(180deg,#39966a,#17603e);border-color:#71bd91}
+.btn.gold{background:linear-gradient(180deg,#d4b16b,#8e6a30);border-color:#f0d18d;color:#211707}
+.btn.gray{background:linear-gradient(180deg,#56534b,#292824);border:1px solid #777064}
+.btn.red{background:linear-gradient(180deg,#bf4940,#85251f);border-color:#df8178}
+.total{background:linear-gradient(135deg,#f8f0dc,#e8dfc8);border-color:#c8a45f;box-shadow:inset 0 1px #fff}
+.total strong{color:#76531e}.total .inwords{color:#4c3a1d}
+.note-card{box-shadow:0 7px 16px #0008,0 1px 0 #fff8 inset}
+.toast{background:linear-gradient(180deg,#29251d,#111);border-color:#d6b56e;color:#f5dda5}
+@media(min-width:801px){.calc{border-radius:25px}.side{gap:16px}}
+
+
+/* Minimal raised gold lettering; no plaque behind calculator name */
+.brand-text{display:block;flex:1;min-width:0;background:none!important;border:0!important;border-radius:0!important;padding:3px 0!important;color:#f1d28a!important;font:900 clamp(17px,4.2vw,25px)/1.08 Georgia,'Times New Roman',serif!important;letter-spacing:.5px;text-align:left!important;text-shadow:0 1px 0 #fff1c9,0 2px 0 #b7893e,0 4px 8px #000!important;box-shadow:none!important}
+.receipt-brand{display:flex;align-items:center;gap:12px;padding:10px 12px;margin:0 0 12px;background:linear-gradient(120deg,#fffdf8,#f4ead5);border:1px solid #d6b56e;border-radius:10px;text-align:left}
+.receipt-brand-name{flex:1;min-width:0}.receipt-brand-name h2{margin:0 0 5px;color:#79551f;font:900 clamp(18px,4.2vw,26px)/1.12 Georgia,'Times New Roman',serif;letter-spacing:.4px;text-shadow:0 1px #fff,0 2px 3px #c5a15c55;overflow-wrap:anywhere}.receipt-brand-name .muted{color:#5e5545;font-size:10px;font-weight:800;letter-spacing:1px}
+.receipt-logo-column{order:2;flex:0 0 78px;display:flex;flex-direction:column;align-items:center;gap:5px}.logo-frame-wrap{margin:0;gap:5px}.logo-frame{width:72px;height:72px;border:3px solid #d6b56e;background:radial-gradient(circle at 30% 20%,#fff1c8,#c89d52 48%,#74501e);box-shadow:inset 0 1px 5px #fff9,0 2px 7px #0003}.logo-frame img{object-fit:cover;padding:2px;border-radius:50%;background:transparent}.logo-frame #logoPlaceholder{font:900 32px Georgia,serif;color:#fff0bd;text-shadow:0 2px 3px #65400f}.logo-caption{display:none}.logo-upload-btn{font-size:10px;padding:5px 9px;border:1px solid #98743a;border-radius:6px;background:#9b742e;color:#fff;font-weight:900;line-height:1.1}.logo-shape{width:82px;max-width:82px;padding:4px;font-size:10px;text-align:center}
+@media(max-width:800px){.brand-text{font-size:clamp(16px,4.5vw,22px)}.receipt-brand{gap:9px;padding:8px}.receipt-logo-column{flex-basis:68px}.logo-frame{width:64px;height:64px}.receipt-brand-name h2{font-size:clamp(17px,4.8vw,22px)}}
+@media print{.receipt-brand{background:#fff!important;border:1px solid #aaa}.logo-upload-btn,.logo-shape{display:none!important}}
+
+/* Header identity only — calculator body palette and controls remain unchanged */
+.top{align-items:center;gap:10px}
+.top-brand-logo{width:48px;height:48px;flex:0 0 48px;min-width:48px;border-radius:50%;display:grid;place-items:center;overflow:hidden;position:relative;border:3px double #d6b56e;background:radial-gradient(circle at 28% 22%,#fff5d2 0%,#d9b35f 28%,#95651e 64%,#3b260d 100%);box-shadow:inset 0 2px 4px #fff9,inset 0 -5px 8px #301b08aa,0 3px 8px #0009}
+.top-brand-logo span{font:900 27px Georgia,serif;color:#fff0bd;text-shadow:0 1px 0 #fff,0 2px 0 #9b6b20,0 4px 3px #321b08}
+.top-brand-logo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:50%}
+.top-brand-copy{min-width:0;flex:1;display:flex;flex-direction:column;justify-content:center;gap:2px}
+.brand-text{display:block!important;background:none!important;border:0!important;padding:0!important;margin:0!important;color:#f7df9d!important;font:1000 clamp(23px,5.5vw,32px)/.95 Georgia,'Times New Roman',serif!important;letter-spacing:1.5px!important;text-align:left!important;text-shadow:0 -1px 0 #fff6d5,0 1px 0 #fff0b5,0 2px 0 #d8ad55,0 3px 0 #a87827,0 4px 0 #684313,0 6px 5px #000b!important}
+.brand-subtext{font:900 clamp(9px,2.2vw,11px)/1.1 Georgia,serif;letter-spacing:1.8px;color:#d9b765;text-shadow:0 1px 0 #fff0c1,0 2px 2px #000b}
+#logoFile{width:100%;max-width:100%;padding:8px;border:1px dashed var(--gold);border-radius:8px;background:#171717;color:#f7f4ec;font-size:12px}
+#logoFile::file-selector-button{margin-right:10px;padding:7px 10px;border:1px solid var(--gold);border-radius:6px;background:#292216;color:#f3d38b;font-weight:800}
+@media(max-width:800px){.top-brand-logo{width:44px;height:44px;flex-basis:44px;min-width:44px}.brand-text{font-size:clamp(22px,6vw,29px)!important}}
+
+
+#logoFile{display:block;width:100%;max-width:100%;padding:8px;border:1px dashed var(--gold);border-radius:8px;background:#171717;color:#f7f4ec;font-size:12px}
+#logoFile::file-selector-button{margin-right:10px;padding:7px 10px;border:1px solid var(--gold);border-radius:6px;background:#292216;color:#f3d38b;font-weight:800}
+
+/* Premium illuminated blue-metal brand lettering */
+.brand-text{
+ color:#dff6ff!important;
+ font-family:Georgia,'Times New Roman',serif!important;
+ font-weight:1000!important;
+ letter-spacing:2.1px!important;
+ line-height:.98!important;
+ background:linear-gradient(180deg,#ffffff 0%,#c9f0ff 17%,#63c5ff 38%,#1682d1 58%,#07518e 76%,#d7f5ff 100%);
+ -webkit-background-clip:text!important;background-clip:text!important;
+ -webkit-text-fill-color:transparent!important;
+ filter:drop-shadow(0 1px 0 #ffffff) drop-shadow(0 2px 0 #7acfff) drop-shadow(0 4px 0 #06416f) drop-shadow(0 6px 5px #000) drop-shadow(0 0 8px #1599ffb8);
+ text-shadow:none!important;
+}
+.brand-subtext{
+ color:#9bdcff!important;
+ font-family:Georgia,'Times New Roman',serif!important;
+ font-weight:900!important;
+ letter-spacing:2.2px!important;
+ text-shadow:0 1px 0 #f3fcff,0 2px 0 #2778b5,0 3px 4px #000,0 0 9px #1d9dffb8!important;
+}
+.printer-icon{width:25px;height:25px;vertical-align:-5px;margin-left:7px;filter:drop-shadow(0 2px 1px #0009) drop-shadow(0 0 3px #7bcaff88)}
+.key.wide{display:flex;align-items:center;justify-content:center;gap:7px}
+
+
+.sound-setting{padding:10px;border:1px solid #574624;border-radius:9px;background:linear-gradient(145deg,#1d1d1d,#101010)}
+.sound-switch{display:flex;align-items:center;gap:10px;margin-top:7px;color:#d9c28e;font-weight:800;cursor:pointer}
+.sound-switch input{width:20px;height:20px;accent-color:#2b9be8}
+.sound-note{display:block;color:#aaa;font-size:11px;margin-top:5px}
+
+/* Final illuminated DIGI premium wordmark */
+.top{display:flex;align-items:center;gap:9px;min-width:0}
+.top-brand-copy{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:4px;overflow:visible}
+.brand-text{
+ display:block!important;width:100%;margin:0!important;padding:2px 0 5px!important;
+ font-family:Georgia,'Times New Roman',serif!important;font-size:clamp(25px,6.5vw,37px)!important;
+ font-weight:1000!important;line-height:1!important;letter-spacing:2.5px!important;
+ text-align:left!important;white-space:nowrap!important;overflow:visible!important;
+ color:#dff8ff!important;-webkit-text-fill-color:#dff8ff!important;
+ background:linear-gradient(180deg,#ffffff 0%,#d8f6ff 18%,#78d5ff 38%,#188bd8 60%,#07518f 78%,#d9f7ff 100%)!important;
+ -webkit-background-clip:text!important;background-clip:text!important;-webkit-text-fill-color:transparent!important;
+ text-shadow:0 1px 0 #fff,0 2px 0 #9ce4ff,0 4px 0 #17649c,0 6px 0 #073b68,0 8px 7px #000!important;
+ filter:drop-shadow(0 0 5px #31baff) drop-shadow(0 0 11px #168bff)!important;
+ cursor:pointer;user-select:none;
+}
+.brand-subtext{display:block!important;font:900 clamp(9px,2.5vw,12px)/1.15 Georgia,serif!important;letter-spacing:2px!important;color:#bdeaff!important;text-shadow:0 1px 0 #fff,0 2px 0 #24658e,0 3px 5px #000,0 0 8px #1aa6ff!important}
+.top.brand-light-off .brand-text{background:none!important;color:#9b9b9b!important;-webkit-text-fill-color:#9b9b9b!important;text-shadow:0 1px 0 #fff,0 2px 0 #555,0 4px 5px #000!important;filter:none!important}
+.top.brand-light-off .brand-subtext{color:#888!important;text-shadow:0 1px 0 #333!important}
+@media(max-width:420px){.top{gap:6px}.top-brand-logo{width:40px!important;height:40px!important;min-width:40px!important;flex-basis:40px!important}.brand-text{font-size:clamp(16px,4.8vw,21px)!important;letter-spacing:.4px!important}.brand-subtext{font-size:8px!important;letter-spacing:1px!important}}
+/* Balanced premium header: preserve logo, solar panel and all original details. */
+.top{gap:8px!important;align-items:center!important}
+.top-brand-logo{width:44px!important;height:44px!important;min-width:44px!important;flex:0 0 44px!important}
+.top-brand-copy{flex:1 1 auto!important;width:auto!important;min-width:0!important;gap:3px!important}
+.solar{display:block!important;flex:0 0 27%!important;width:27%!important;height:42px!important;min-width:48px!important}
+.brand-text{font-size:clamp(15px,4.5vw,21px)!important;letter-spacing:.15px!important;line-height:1.05!important;white-space:nowrap!important;text-shadow:0 1px 0 #fff,0 2px 0 #9ce4ff,0 3px 0 #17649c,0 4px 0 #073b68,0 5px 5px #000,0 0 5px #31baff!important}
+.brand-subtext{font-size:9px!important;letter-spacing:1px!important;line-height:1.1!important}
+.top.brand-light-off .brand-text{color:#202020!important;-webkit-text-fill-color:#202020!important;background:none!important;text-shadow:0 1px 0 #555,0 2px 2px #000!important;filter:none!important}
+.top.brand-light-off .brand-subtext{color:#777!important;text-shadow:none!important}
+.calc.power-off .lcdframe{background:#050505;border-color:#171717;box-shadow:inset 0 0 18px #000}
+.calc.power-off .lcd{background:#080a08!important;color:#111!important;border-color:#171717!important;box-shadow:inset 0 0 18px #000}
+.calc.power-off .expr,.calc.power-off .display{color:#111!important;text-shadow:none!important}
+.calc.power-off .words{background:#050505!important;color:#171717!important;border-color:#171717!important}
+.calc.power-off .keys{opacity:.18;filter:grayscale(1)}
+.calc.power-off .footer{opacity:.25}
+.calc .keys button:disabled{cursor:default}
+@media(max-width:800px){
+ .top{gap:7px!important}
+ .top-brand-logo{width:40px!important;height:40px!important;min-width:40px!important;flex-basis:40px!important}
+ .solar{height:36px!important;flex-basis:23%!important;width:23%!important;min-width:42px!important}
+ .brand-text{font-size:clamp(14px,4.3vw,19px)!important;letter-spacing:0!important}
+ .brand-subtext{font-size:8px!important;letter-spacing:.7px!important}
+}
+@media(max-width:360px){.top-brand-logo{width:36px!important;height:36px!important;min-width:36px!important;flex-basis:36px!important}.solar{min-width:36px!important}.brand-text{font-size:13px!important}.brand-subtext{font-size:7px!important}}
+</style><link rel="icon" type="image/png" href="./icons/icon-192.png"><link rel="apple-touch-icon" href="./icons/icon-192.png"></head>
+<body><main class="app">
+<section class="calc" aria-label="Digi Calculator">
+ <div class="top"><div class="top-brand-logo" id="topLogoHold" aria-label="Business logo"><span id="topLogoPlaceholder">D</span><img id="topLogoPreview" class="hide" alt="Business logo"></div><div class="top-brand-copy"><div class="brand-text" id="brandGlowToggle" role="button" tabindex="0" aria-label="ബ്രാൻഡ് ലൈറ്റ് ഓൺ അല്ലെങ്കിൽ ഓഫ്">DIGI CALCULATOR PRO</div><div class="brand-subtext">PREMIUM EDITION</div></div><div class="solar" aria-hidden="true"></div></div>
+ <div class="lcdframe"><div class="lcd"><div class="expr" id="expr">&nbsp;</div><div class="display" id="display">0</div></div></div>
+ <div class="words" id="liveWords">ZERO</div>
+ <div class="keys">
+  <button class="key red" data-action="clear">AC</button><button class="key amber" data-action="del">DEL</button><button class="key blue" data-action="memory">M</button><button class="key" data-op="/">÷</button>
+  <button class="key" data-num="7">7</button><button class="key" data-num="8">8</button><button class="key" data-num="9">9</button><button class="key" data-op="*">×</button>
+  <button class="key" data-num="4">4</button><button class="key" data-num="5">5</button><button class="key" data-num="6">6</button><button class="key" data-op="-">−</button>
+  <button class="key" data-num="1">1</button><button class="key" data-num="2">2</button><button class="key" data-num="3">3</button><button class="key" data-op="+">+</button>
+  <button class="key gold" data-action="undo">◀</button><button class="key gold" data-action="redo">▶</button><button class="key" data-num="0">0</button><button class="key" data-num=".">.</button>
+  <button class="key blue wide" data-action="bill">PRINT / BILL <svg class="printer-icon" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="printerMetal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f5fbff"/><stop offset=".28" stop-color="#9fdcff"/><stop offset=".62" stop-color="#3187c9"/><stop offset="1" stop-color="#123c70"/></linearGradient></defs><path d="M9 11V4h14v7M8 23H5a2 2 0 0 1-2-2v-8a3 3 0 0 1 3-3h20a3 3 0 0 1 3 3v8a2 2 0 0 1-2 2h-3" fill="url(#printerMetal)" stroke="#d9f2ff" stroke-width="1.5"/><path d="M9 19h14v9H9z" fill="url(#printerMetal)" stroke="#e4f6ff" stroke-width="1.5"/><path d="M11 7h10M11 23h10" stroke="#fff" stroke-width="1.2" opacity=".8"/><circle cx="24" cy="15" r="1.4" fill="#fff"/></svg></button><button class="key green" data-action="equals">=</button>
+ </div>
+ <div class="footer"><span class="footer-brand"><b>D</b> DIGI PRO <i>· PREMIUM EDITION</i></span><button data-action="notes">📌 NOTES (<span id="noteCount">0</span>)</button></div>
+</section>
+<section class="side">
+ <section class="panel" id="billPanel"><div class="panelhead"><h2>🧾 BILL & RECEIPT</h2><span class="muted">Editable invoice</span></div><div class="panelbody">
+  <div id="receipt">
+   <div class="receipt-brand"><div class="receipt-brand-name"><h2 id="receiptBusinessName">DIGI CALCULATOR PREMIUM</h2><div class="muted" id="receiptSubtitle">PAYMENT RECEIPT</div></div><div class="receipt-logo-column"><div class="logo-frame-wrap"><div class="logo-frame no-print" id="logoHold" title="ലോഗോയിൽ 5 സെക്കൻഡ് അമർത്തുക"><span id="logoPlaceholder">D</span><img id="logoPreview" class="logoPreview hide" alt="Business logo"></div><select id="logoShape" class="no-print logo-shape" aria-label="Logo frame shape"><option value="circle">Round</option><option value="rounded">Rounded</option><option value="square">Square</option><option value="diamond">Diamond</option></select></div></div></div>
+   <div class="formgrid"><div class="field"><label>Customer / Bill Title</label><input id="customer" placeholder="Customer name"></div><div class="field"><label>Mobile / WhatsApp</label><input id="mobile" inputmode="tel" placeholder="+91..."></div><div class="field"><label>Bill Date</label><input id="billDate" type="date"></div><div class="field"><label>Currency</label><select id="currency"><option value="INR" selected>INR – Indian Rupee (₹)</option><option value="AED">AED – UAE Dirham (د.إ)</option><option value="USD">USD – US Dollar ($)</option><option value="SAR">SAR – Saudi Riyal (ر.س)</option><option value="GBP">GBP – Pound (£)</option><option value="EUR">EUR – Euro (€)</option><option value="QAR">QAR – Qatari Riyal (ر.ق)</option><option value="KWD">KWD – Kuwaiti Dinar (د.ك)</option><option value="OMR">OMR – Omani Rial (ر.ع.)</option><option value="BHD">BHD – Bahraini Dinar (د.ب)</option><option value="LKR">LKR – Sri Lankan Rupee (Rs)</option><option value="BDT">BDT – Bangladeshi Taka (৳)</option></select></div></div>
+   <div class="tablewrap"><table><thead><tr><th style="width:48px">#</th><th>Description</th><th style="width:120px">Amount</th><th class="no-print" style="width:42px"></th></tr></thead><tbody id="billRows"></tbody></table></div>
+   <div class="actions no-print"><button class="btn gray" id="addRow">+ ADD ITEM</button><button class="btn gold" id="useCalc">USE CALCULATOR TOTAL</button></div>
+   <div class="total"><b>GRAND TOTAL</b><strong id="billTotal">0.00</strong><div class="inwords" id="billWords">Zero</div></div>
+   <div style="margin-top:12px;font-size:12px;line-height:1.7"><b>Payment details</b><br><span id="paymentDetails">Edit your payment details in the settings below.</span></div>
+   <div style="margin-top:12px;border-top:1px solid #ddd;padding-top:8px;text-align:center;font-size:11px">THANK YOU FOR YOUR BUSINESS</div>
+  </div>
+  <div class="actions no-print"><button class="btn green" id="saveBill">SAVE BILL</button><button class="btn" id="shareBill">WHATSAPP SHARE</button><button class="btn gray" id="printBill">PRINT / SAVE PDF</button><button class="btn red" id="clearBill">CLEAR BILL</button></div>
+  <div class="hint">PDF സേവ് ചെയ്യാൻ Print അമർത്തി Android/Chrome-ൽ “Save as PDF” തിരഞ്ഞെടുക്കുക. WhatsApp share message opens with the bill summary.</div>
+ </div></section>
+ <section class="panel"><div class="panelhead"><h2>📌 SAVED NOTES & BILL HISTORY</h2><button class="btn red small" id="clearHistory">CLEAR ALL</button></div><div class="panelbody"><div class="history" id="history"><div class="empty">No saved records yet. Press M or SAVE BILL.</div></div></div></section>
+ <section class="panel"><div class="panelhead"><h2>⚙️ BUSINESS SETTINGS</h2></div><div class="panelbody"><div class="formgrid"><div class="field full"><label>Business / Shop Name</label><input id="businessName" value="DIGI CALCULATOR PREMIUM"></div><div class="field full"><label>Receipt Heading</label><input id="receiptHeading" value="DIGI CALCULATOR PREMIUM" placeholder="e.g. DigiApp Calculator Pro"></div><div class="field full"><label>Receipt Subtitle</label><input id="receiptSubtitleInput" value="PAYMENT RECEIPT" placeholder="e.g. TAX INVOICE / RECEIPT"></div><div class="field full"><label>ബിസിനസ് ലോഗോ അപ്‌ലോഡ്</label><input id="logoFile" type="file" accept="image/*"></div><div class="field full sound-setting"><label for="keySoundToggle">കാൽക്കുലേറ്റർ ബട്ടൺ ശബ്ദം</label><label class="sound-switch"><input type="checkbox" id="keySoundToggle" checked><span>ശബ്ദം ഓൺ / ഓഫ്</span></label><label for="keySoundStyle" style="display:block;margin-top:10px;color:#d9c28e;font-weight:800">ശബ്ദത്തിന്റെ തരം</label><select id="keySoundStyle" style="width:100%;margin-top:6px;padding:9px;border:1px solid #574624;border-radius:7px;background:#111;color:#f7f4ec"><option value="double">Soft Double Tap</option><option value="click">Classic Click</option><option value="beep">Digital Beep</option><option value="silent">Silent</option></select><small class="sound-note">ശബ്ദം ON/OFF ചെയ്യാനും ഇഷ്ടമുള്ള ശബ്ദം തിരഞ്ഞെടുക്കാനും കഴിയും.</small></div><div class="field"><label>Payment ID / UPI</label><input id="paymentId" placeholder="Your UPI / bank details"></div><div class="field"><label>Contact Number</label><input id="contactNo" placeholder="Your contact number"></div></div><div class="actions"><button class="btn" id="applySettings">APPLY DETAILS</button><button class="btn gray" id="exportData">BACKUP DATA</button><label class="btn gray" for="importData" style="cursor:pointer">RESTORE BACKUP</label><input id="importData" class="hide" type="file" accept="application/json"></div><p class="hint">കണക്കുകളും സേവ് ചെയ്ത നോട്ടുകളും ഈ ബ്രൗസറിലെ local storage-ൽ സൂക്ഷിക്കും. Browser data clear ചെയ്താൽ നഷ്ടപ്പെടാം; Backup Data ഉപയോഗിച്ച് JSON backup എടുക്കുക.</p></div></section>
+</section></main><div class="toast" id="toast"></div>
+<script>
+(()=>{'use strict';
+
+const $=id=>document.getElementById(id);
+const brandTop=document.querySelector('.top');
+const brandWord=$('brandGlowToggle');
+const calculatorShell=document.querySelector('.calc');
+const calculatorKeys=[...document.querySelectorAll('.keys button')];
+let brandLightOn=true;
+try{brandLightOn=localStorage.getItem('digiBrandLight')!=='off'}catch{}
+function setBrandLight(on){
+ brandLightOn=!!on;
+ brandTop.classList.toggle('brand-light-off',!brandLightOn);
+ calculatorShell.classList.toggle('power-off',!brandLightOn);
+ calculatorKeys.forEach(button=>{button.disabled=!brandLightOn});
+ brandWord.setAttribute('aria-pressed',brandLightOn?'true':'false');
+ brandWord.setAttribute('title',brandLightOn?'ടച്ച് ചെയ്താൽ കാൽക്കുലേറ്റർ ഓഫ് ആകും':'ടച്ച് ചെയ്താൽ കാൽക്കുലേറ്റർ ഓൺ ആകും');
+ try{localStorage.setItem('digiBrandLight',brandLightOn?'on':'off')}catch{}
+}
+setBrandLight(brandLightOn);
+brandWord.addEventListener('click',()=>setBrandLight(!brandLightOn));
+brandWord.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();setBrandLight(!brandLightOn)}});
+
+let keySoundOn=true;
+try{keySoundOn=localStorage.getItem('digiKeySound')!=='off'}catch{}
+const soundToggle=$('keySoundToggle'),soundStyle=$('keySoundStyle');
+let keySoundStyleValue='double';
+try{keySoundStyleValue=localStorage.getItem('digiKeySoundStyle')||'double'}catch{}
+if(soundStyle){soundStyle.value=keySoundStyleValue;soundStyle.addEventListener('change',()=>{keySoundStyleValue=soundStyle.value;try{localStorage.setItem('digiKeySoundStyle',keySoundStyleValue)}catch{};if(keySoundStyleValue!=='silent')playKeySound()})}
+if(soundToggle){soundToggle.checked=keySoundOn;soundToggle.addEventListener('change',()=>{keySoundOn=soundToggle.checked;try{localStorage.setItem('digiKeySound',keySoundOn?'on':'off')}catch{};if(keySoundOn)playKeySound()})}
+let audioCtx=null;
+function playKeySound(){
+ if(!keySoundOn||keySoundStyleValue==='silent')return;
+ try{
+  const AudioCtx=window.AudioContext||window.webkitAudioContext;if(!AudioCtx)return;
+  audioCtx=audioCtx||new AudioCtx();if(audioCtx.state==='suspended')audioCtx.resume();
+  const now=audioCtx.currentTime;
+  const tones=keySoundStyleValue==='click'?[[720,0,.025,'square',.025]]:keySoundStyleValue==='beep'?[[880,0,.075,'sine',.045]]:[[1250,0,.038,'triangle',.055],[920,.045,.038,'triangle',.055]];
+  tones.forEach(([freq,delay,duration,type,volume])=>{
+   const osc=audioCtx.createOscillator(),gain=audioCtx.createGain();
+   osc.type=type;osc.frequency.setValueAtTime(freq,now+delay);
+   gain.gain.setValueAtTime(.0001,now+delay);gain.gain.exponentialRampToValueAtTime(volume,now+delay+.004);gain.gain.exponentialRampToValueAtTime(.0001,now+delay+duration);
+   osc.connect(gain);gain.connect(audioCtx.destination);osc.start(now+delay);osc.stop(now+delay+duration+.004);
+  });
+ }catch{}
+}
+let current='0',first=null,operator=null,waiting=false,expression='',memory=0,steps=[],stepIndex=-1;
+let records=[];try{records=JSON.parse(localStorage.getItem('digiCalcProV3')||'[]')}catch{}
+const noteColors=['#fff09a','#fbcfe8','#bae6fd','#bbf7d0','#fed7aa'];
+let rows=[{desc:'',amount:''}];const fmt=n=>Number(n||0).toLocaleString('en-IN',{maximumFractionDigits:6});const currencyLocale={INR:'en-IN',AED:'en-AE',USD:'en-US',SAR:'en-SA',GBP:'en-GB',EUR:'de-DE',QAR:'en-QA',KWD:'en-KW',OMR:'en-OM',BHD:'en-BH',LKR:'en-LK',BDT:'en-BD'};const money=n=>{const c=$('currency')?.value||'INR';try{return new Intl.NumberFormat(currencyLocale[c]||'en-IN',{style:'currency',currency:c,currencyDisplay:'symbol',minimumFractionDigits:2,maximumFractionDigits:3}).format(Number(n)||0)}catch{return c+' '+Number(n||0).toFixed(2)}};
+function toast(s){$('toast').textContent=s;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),2100)}
+async function copyWords(el){const text=(el?.textContent||'').replace(/\s*· TAP TO COPY\s*/i,'').trim();if(!text)return;try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(text)}else{const area=document.createElement('textarea');area.value=text;area.style.position='fixed';area.style.opacity='0';document.body.appendChild(area);area.select();document.execCommand('copy');area.remove()}toast('Copied: '+text)}catch{toast('Copy not available in this browser')}}
+$('liveWords').addEventListener('click',()=>copyWords($('liveWords')));$('liveWords').setAttribute('title','Tap to copy amount in English words');$('liveWords').setAttribute('role','button');$('liveWords').setAttribute('aria-label','Copy amount in English words');
+function words(num){if(!isFinite(num))return 'Error';let n=Math.abs(Math.trunc(num));if(n===0)return 'Zero';const a=['','One','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten','Eleven','Twelve','Thirteen','Fourteen','Fifteen','Sixteen','Seventeen','Eighteen','Nineteen'],b=['','','Twenty','Thirty','Forty','Fifty','Sixty','Seventy','Eighty','Ninety'];function two(x){return x<20?a[x]:b[Math.floor(x/10)]+(x%10?' '+a[x%10]:'')}function three(x){return (x>=100?a[Math.floor(x/100)]+' Hundred'+(x%100?' ':''):'')+(x%100?two(x%100):'')}let out=[];for(const [v,label] of [[10000000,'Crore'],[100000,'Lakh'],[1000,'Thousand'],[1,'']]){let q=Math.floor(n/v);if(q){out.push(v===1?three(q):two(q)+' '+label);n%=v}}let result=out.join(' ');if(num<0)result='Minus '+result;const dec=Math.round((Math.abs(num)%1)*100);if(dec)result+=' and '+two(dec)+' Paise';return result}
+function live(){const n=Number(current)||0;$('display').textContent=fmt(current);$('expr').textContent=expression||' ';$('liveWords').textContent=words(n).toUpperCase();fitDisplay()}
+function fitDisplay(){const el=$('display');if(!el)return;el.style.fontSize='';let size=parseFloat(getComputedStyle(el).fontSize),min=14;while(el.scrollWidth>el.clientWidth+1&&size>min){size-=1;el.style.fontSize=size+'px'}}
+window.addEventListener('resize',fitDisplay);
+function snapshot(){steps.push({current,first,operator,waiting,expression});if(steps.length>100)steps.shift();stepIndex=-1}
+function inputNum(v){if(stepIndex!==-1)stepIndex=-1;if(waiting){current=v==='.'?'0.':v;waiting=false}else if(v==='.'&&current.includes('.'))return;else if(current==='0'&&v!=='.')current=v;else current+=v;live()}
+function op(v){const n=Number(current);if(operator&& !waiting)calculate(false);else first=n;operator=v;waiting=true;expression=fmt(first)+' '+symbol(v);snapshot();live()}
+function symbol(v){return ({'+':'+','-':'−','*':'×','/':'÷'})[v]||v}
+function calculate(final=true){if(operator===null)return;const a=Number(first),b=Number(current);let r=operator==='+'?a+b:operator==='-'?a-b:operator==='*'?a*b:b===0?NaN:a/b;if(!isFinite(r)){current='0';toast('Cannot divide by zero');operator=null;first=null;expression='Error';live();return}expression=fmt(a)+' '+symbol(operator)+' '+fmt(b)+(final?' =':'');current=String(Number(r.toFixed(8)));first=r;operator=null;waiting=true;snapshot();live()}
+function clear(){current='0';first=null;operator=null;waiting=false;expression='';snapshot();live()}
+function del(){if(waiting){current='0';waiting=false}else current=current.length>1?current.slice(0,-1):'0';live()}
+function undo(){if(steps.length<2){toast('No previous step');return}if(stepIndex===-1)stepIndex=steps.length-2;else stepIndex=Math.max(0,stepIndex-1);const s=steps[stepIndex];({current,first,operator,waiting,expression}=s);live();toast('Previous step')}
+function redo(){if(stepIndex===-1||stepIndex>=steps.length-1){toast('Latest step');return}stepIndex++;const s=steps[stepIndex];({current,first,operator,waiting,expression}=s);live()}
+function addRow(desc='',amount=''){rows.push({desc,amount});renderRows()}
+function renderRows(){const body=$('billRows');body.innerHTML='';rows.forEach((r,i)=>{const tr=document.createElement('tr');tr.innerHTML=`<td>${i+1}</td><td><input aria-label="Item description" placeholder="Item / service" value=""></td><td><input aria-label="Amount" inputmode="decimal" placeholder="0.00" value=""></td><td class="no-print"><button class="btn red small" type="button">×</button></td>`;const ins=tr.querySelectorAll('input');ins[0].value=r.desc;ins[1].value=r.amount;ins[0].addEventListener('input',e=>{r.desc=e.target.value});ins[1].addEventListener('input',e=>{r.amount=e.target.value;updateTotal()});tr.querySelector('button').addEventListener('click',()=>{if(rows.length===1){r.desc='';r.amount=''}else rows.splice(i,1);renderRows()});body.appendChild(tr)});updateTotal()}
+function total(){return rows.reduce((s,r)=>s+(Number(r.amount)||0),0)}function updateTotal(){const t=total();$('billTotal').textContent=money(t)+' '+$('currency').value;$('billWords').textContent=words(t)+' '+$('currency').value+' ONLY'}
+function billFromCalc(){const n=Number(current)||0;rows=[{desc:'Calculator total',amount:String(n)}];renderRows();$('billPanel').scrollIntoView({behavior:'smooth',block:'start'})}
+function saveRecord(){const t=total();const rec={id:Date.now(),name:$('customer').value.trim()||'Quick Note',date:$('billDate').value||new Date().toISOString().slice(0,10),total:t,currency:$('currency').value,rows:rows.map(x=>({...x})),mobile:$('mobile').value};records.unshift(rec);persist();renderHistory();toast('Saved successfully')}
+function persist(){localStorage.setItem('digiCalcProV3',JSON.stringify(records))}
+function renderHistory(){const h=$('history');$('noteCount').textContent=records.length;if(!records.length){h.innerHTML='<div class="empty">No saved notes yet. Press M or SAVE BILL.</div>';return}h.innerHTML='';records.forEach((r,i)=>{const d=document.createElement('div');d.className='note-card';d.style.backgroundColor=r.color||noteColors[i%noteColors.length];const info=document.createElement('div');info.className='note-info';const title=document.createElement('b');title.textContent=r.name||'Saved Note';const sub=document.createElement('small');sub.textContent=(r.date||'')+' · '+((r.rows&&r.rows.length)||0)+' items';info.append(title,sub);const amt=document.createElement('strong');amt.textContent=money(r.total)+' '+(r.currency||'');const load=document.createElement('button');load.className='btn gray small';load.textContent='OPEN';load.onclick=()=>loadRecord(i);d.append(info,amt,load);h.append(d)})}
+function loadRecord(i){const r=records[i];$('customer').value=r.name;$('billDate').value=r.date;$('currency').value=r.currency;$('mobile').value=r.mobile||'';rows=(r.rows||[]).map(x=>({...x}));if(!rows.length)rows=[{desc:'',amount:''}];renderRows();$('billPanel').scrollIntoView({behavior:'smooth'});toast('Bill loaded')}
+function billText(){const t=total();return `${$('receiptHeading').value||$('businessName').value}\n${$('receiptSubtitleInput').value||'PAYMENT RECEIPT'}\nDate: ${$('billDate').value}\nCustomer: ${$('customer').value||'-'}\n${rows.filter(r=>r.desc||r.amount).map((r,i)=>`${i+1}. ${r.desc||'Item'}: ${money(r.amount)}`).join('\n')}\nGRAND TOTAL: ${money(t)} ${$('currency').value}\n${words(t)} ${$('currency').value} ONLY\n${$('paymentId').value?`Payment: ${$('paymentId').value}`:''}\n${$('contactNo').value?`Contact: ${$('contactNo').value}`:''}`}
+function share(){const text=encodeURIComponent(billText());const phone=$('mobile').value.replace(/\D/g,'');window.open('https://wa.me/'+phone+'?text='+text,'_blank')}
+function setSettings(){ $('paymentDetails').textContent=[$('paymentId').value,$('contactNo').value].filter(Boolean).join(' · ')||'No payment details added';$('receiptBusinessName').textContent=$('receiptHeading').value||$('businessName').value||'BUSINESS NAME';$('receiptSubtitle').textContent=$('receiptSubtitleInput').value||'PAYMENT RECEIPT';toast('Business details applied')}
+function exportData(){const blob=new Blob([JSON.stringify({records,settings:{businessName:$('businessName').value,receiptHeading:$('receiptHeading').value,receiptSubtitleInput:$('receiptSubtitleInput').value,paymentId:$('paymentId').value,contactNo:$('contactNo').value}},null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='digi-calculator-backup.json';a.click();URL.revokeObjectURL(a.href)}
+$('importData').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{const data=JSON.parse(await f.text());if(!Array.isArray(data.records))throw Error();records=data.records;persist();renderHistory();if(data.settings){$('businessName').value=data.settings.businessName||'';$('receiptHeading').value=data.settings.receiptHeading||data.settings.businessName||'';$('receiptSubtitleInput').value=data.settings.receiptSubtitleInput||'PAYMENT RECEIPT';$('paymentId').value=data.settings.paymentId||'';$('contactNo').value=data.settings.contactNo||'';setSettings()}toast('Backup restored')}catch{toast('Invalid backup file')}e.target.value=''})
+
+const logoInput=$('logoFile');
+function showLogo(src){
+  ['logoPreview','topLogoPreview'].forEach(id=>{const img=$(id);if(img){img.src=src;img.classList.remove('hide')}});
+  ['logoPlaceholder','topLogoPlaceholder'].forEach(id=>{const el=$(id);if(el)el.classList.add('hide')});
+  toast('Business logo updated');
+}
+logoInput.addEventListener('change',e=>{
+  const file=e.target.files&&e.target.files[0];if(!file)return;
+  if(!file.type.startsWith('image/')){toast('Please choose an image file');e.target.value='';return}
+  const reader=new FileReader();
+  reader.onload=()=>showLogo(reader.result);
+  reader.onerror=()=>toast('Unable to read image. Please try again.');
+  reader.readAsDataURL(file);
+});
+function longPressToChooseLogo(el){
+  let timer=null;
+  const cancel=()=>{if(timer!==null){clearTimeout(timer);timer=null}};
+  el.addEventListener('pointerdown',ev=>{
+    if(ev.pointerType==='mouse'&&ev.button!==0)return;
+    cancel();
+    timer=setTimeout(()=>{timer=null;toast('ലോഗോ അപ്‌ലോഡ് ചെയ്യാൻ താഴെയുള്ള Business Settings ഉപയോഗിക്കുക');$('logoFile').scrollIntoView({behavior:'smooth',block:'center'});$('logoFile').focus()},5000);
+  });
+  ['pointerup','pointerleave','pointercancel','lostpointercapture'].forEach(name=>el.addEventListener(name,cancel));
+  el.addEventListener('contextmenu',ev=>ev.preventDefault());
+}
+longPressToChooseLogo($('logoHold'));
+longPressToChooseLogo($('topLogoHold'));
+$('logoShape').addEventListener('change',()=>{
+  const el=$('logoHold');el.classList.remove('rounded','square','diamond');
+  if($('logoShape').value!=='circle')el.classList.add($('logoShape').value);
+});
+
+document.querySelector('.keys').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;playKeySound();if(b.dataset.num!==undefined)inputNum(b.dataset.num);else if(b.dataset.op)op(b.dataset.op);else switch(b.dataset.action){case'clear':clear();break;case'del':del();break;case'equals':calculate();break;case'memory':memory=Number(current)||0;records.unshift({id:Date.now(),name:'CALCULATION NOTE',date:new Date().toLocaleDateString('en-GB'),total:memory,currency:$('currency').value,rows:[{desc:expression||'Saved amount',amount:String(memory)}],mobile:'',color:noteColors[records.length%noteColors.length]});persist();renderHistory();toast('📌 Saved to Sticky Notes');if(window.innerWidth<=800)setTimeout(()=>$('history').scrollIntoView({behavior:'smooth',block:'start'}),250);break;case'undo':undo();break;case'redo':redo();break;case'bill':$('billPanel').scrollIntoView({behavior:'smooth'});break;case'notes':$('history').scrollIntoView({behavior:'smooth'});break}});
+document.addEventListener('keydown',e=>{if(['INPUT','TEXTAREA','SELECT'].includes(document.activeElement.tagName))return;if(/^[0-9]$/.test(e.key))inputNum(e.key);else if(e.key==='.')inputNum('.');else if(['+','-','*','/'].includes(e.key))op(e.key);else if(e.key==='Enter'||e.key==='=')calculate();else if(e.key==='Backspace')del();else if(e.key==='Escape')clear();else if(e.key==='ArrowLeft')undo();else if(e.key==='ArrowRight')redo()});
+$('addRow').onclick=()=>addRow();$('useCalc').onclick=billFromCalc;$('saveBill').onclick=saveRecord;$('shareBill').onclick=share;$('printBill').onclick=()=>window.print();$('clearBill').onclick=()=>{if(confirm('Clear current bill?')){$('customer').value='';$('mobile').value='';rows=[{desc:'',amount:''}];renderRows()}};$('clearHistory').onclick=()=>{if(confirm('Delete all saved records?')){records=[];persist();renderHistory();toast('History cleared')}};$('applySettings').onclick=setSettings;$('exportData').onclick=exportData;$('currency').onchange=updateTotal;
+$('billDate').value=new Date().toISOString().slice(0,10);$('currency').value='INR';$('billWords').style.cursor='pointer';$('billWords').title='Tap to copy amount in English words';$('billWords').addEventListener('click',()=>copyWords($('billWords')));renderRows();renderHistory();setSettings();live();
+})();
+</script><script>
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
+}
+</script></body></html>
